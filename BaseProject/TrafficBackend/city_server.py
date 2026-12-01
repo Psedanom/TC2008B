@@ -41,7 +41,8 @@ def initModel():
     print(f"Model parameters:{number_agents, width, height}")
 
     # Create the model using the parameters sent by the application
-    cityModel = CityModel(number_agents)
+    cityModel = CityModel(N=number_agents, seed=42)
+    
 
     # Return a message to saying that the model was created successfully
     return jsonify(

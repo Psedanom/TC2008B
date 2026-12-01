@@ -34,6 +34,8 @@ import triceString from './../assets/models/triceratops_normals_uv.obj?raw';
 import teapotString from './../assets/models/utah_teapot_uv.obj?raw';
 import horseString from './../assets/models/horse_normals_uv.obj?raw';
 import sphereFlatString from '../assets/models/sphere_flat.obj?raw';
+// Baked low-poly tower (has normals and UVs, its colors come from its own texture)
+import towerString from '../assets/models/CYBERPUNK_BAKED.obj?raw';
 
 class LitObjectsScene extends Scene {
 
@@ -54,7 +56,15 @@ class LitObjectsScene extends Scene {
         constant: 1.0,
         linear: 0.03,
         quadratic: 0.003,
+
+        // Which model(s) to display: 'all' (the four animals) or a single one
+        model: 'all',
     };
+
+    // Options for the model selector in the GUI
+    static readonly MODEL_OPTIONS = [
+        'all', 'teddy', 'triceratops', 'teapot', 'horse', 'cyberpunk'
+    ];
 
     // Dictionary for the OBJ files to be loaded
     objStrings = {
@@ -62,6 +72,12 @@ class LitObjectsScene extends Scene {
         'triceratops': triceString,
         'teapot': teapotString,
         'horse': horseString,
+        'cyberpunk': towerString,
+    };
+
+    // Texture used by each model (default: f-texture.png)
+    textureFiles: Record<string, string> = {
+        'cyberpunk': './../assets/textures/cyberpunk_baked.png',
     };
 
     lightInfo = {
@@ -116,19 +132,15 @@ class LitObjectsScene extends Scene {
                     mag: gl.NEAREST,
                     // Invert the Y axis of the texture
                     flipY: true,
-                    src: './../assets/textures/f-texture.png'
+                    src: this.textureFiles[name] ?? './../assets/textures/f-texture.png'
                 });
             } catch (error) {
                 console.log(error)
             }
         }
 
-        // Set the position for each of the 4 models to be displayed
-        const offset = 4.0;
-        this.getObject('teddy').transforms.t = { x: -offset, y: offset, z: 0 };
-        this.getObject('triceratops').transforms.t = { x: offset, y: offset, z: 0 };
-        this.getObject('teapot').transforms.t = { x: -offset, y: -offset, z: 0 };
-        this.getObject('horse').transforms.t = { x: offset, y: -offset, z: 0 };
+        // Set the position for each of the models to be displayed
+        this.applyModelLayout();
 
         // Use the sphere object to represent the lights
         const loader = new ObjLoader();
@@ -144,6 +156,35 @@ class LitObjectsScene extends Scene {
                 info.color,
             );
             this.addLightWithObject(name, 'flat', objArrays, light);
+        }
+    }
+
+    // Models that are currently visible, according to the selector
+    isModelVisible(name: string): boolean {
+        const choice = this.settings.model;
+        if (choice === 'all') return name !== 'cyberpunk';
+        return name === choice;
+    }
+
+    // Position the models: a grid for 'all', centered when only one is shown
+    applyModelLayout(): void {
+        const offset = 4.0;
+        const grid: Record<string, { x: number, y: number, z: number }> = {
+            'teddy': { x: -offset, y: offset, z: 0 },
+            'triceratops': { x: offset, y: offset, z: 0 },
+            'teapot': { x: -offset, y: -offset, z: 0 },
+            'horse': { x: offset, y: -offset, z: 0 },
+        };
+        for (const name of Object.keys(this.objStrings)) {
+            const object = this.getObject(name);
+            if (this.settings.model === 'all') {
+                object.transforms.t = grid[name] ?? { x: 0, y: 0, z: 0 };
+            } else if (name === 'cyberpunk') {
+                // The tower is 10 units tall with its base at y = 0
+                object.transforms.t = { x: 0, y: -5, z: 0 };
+            } else {
+                object.transforms.t = { x: 0, y: 0, z: 0 };
+            }
         }
     }
 
@@ -281,6 +322,9 @@ class LitObjectsScene extends Scene {
             object.transforms.rr.y = object.transforms.rd.y * Math.PI / 180;
             object.transforms.rr.z = object.transforms.rd.z * Math.PI / 180;
 
+            // Skip the models not selected (the lights are always drawn)
+            if (name in this.objStrings && !this.isModelVisible(name)) continue;
+
             this.prepareObject(name, object, viewProjectionMatrix);
         }
     }
@@ -294,6 +338,10 @@ class LitObjectsScene extends Scene {
         modelFolder.addColor( this.object, 'color')
         modelFolder.add( this.object, 'shininess', 1, 200, 1)
         */
+
+        gui.add(this.settings, 'model', LitObjectsScene.MODEL_OPTIONS)
+            .name('Model')
+            .onChange(() => this.applyModelLayout());
 
         const animFolder = gui.addFolder('Animation:')
         animFolder.add( this.settings.rotationSpeed, 'x', 0, 360).decimals(2)

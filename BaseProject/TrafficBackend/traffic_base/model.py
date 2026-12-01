@@ -22,6 +22,7 @@ class CityModel(Model):
 
         self.num_agents = N
         self.traffic_lights = []
+        self.destinations = []
 
         # Load the map file. The map file is a text file where each character represents an agent.
         with open("city_files/2025_base.txt") as baseFile:
@@ -56,9 +57,39 @@ class CityModel(Model):
 
                     elif col == "D":
                         agent = Destination(self, cell)
+                        self.destinations.append(agent)
+
+        
+
+        # The first cars start at the beginning of the simulation
+        for i in range(self.num_agents):
+            self.spawn_car()
 
         self.running = True
+
+    # Creates a car at (1, 1) with a random destination
+    def spawn_car(self):
+        car = Car(self, self.grid[(1, 1)])
+        self.assign_destination(car)
+
+    # Gives the car a random destination. If A* cannot find a path to it, it
+    # tries with another one.
+    def assign_destination(self, car):
+        options = list(self.destinations)
+        self.random.shuffle(options)
+
+        for destination in options:
+            car.destination = destination
+            if car.plan():
+                return
+
+        print(f"Car {car.unique_id} has no destination that it can reach")
+
 
     def step(self):
         """Advance the model by one step."""
         self.agents.shuffle_do("step")
+
+        # Every 10 steps a new car appears
+        if self.steps % 3 == 0:
+            self.spawn_car()

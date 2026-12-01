@@ -24,14 +24,6 @@ import fsGLSL from '../assets/shaders/fs_color_texture.glsl?raw';
 
 // Read the whole input file as a string
 // https://vitejs.dev/guide/assets.html#importing-asset-as-string
-import cubeString from './../assets/models/cube_normals.obj?raw';
-import teddyString from './../assets/models/teddy_normals_uv.obj?raw';
-import triceString from './../assets/models/triceratops_normals_uv.obj?raw';
-import teapotString from './../assets/models/utah_teapot_uv.obj?raw';
-import wheelString from './../assets/models/wheel.obj?raw';
-import venusString from './../assets/models/venus_normals_uv.obj?raw';
-import horseString from './../assets/models/horse_normals_uv.obj?raw';
-import sphereSmoothString from '../assets/models/sphere_smooth.obj?raw';
 
 class ObjLoadScene extends Scene {
     // Variable for the scene settings
@@ -49,22 +41,26 @@ class ObjLoadScene extends Scene {
         currentModel: 'teapot',
     };
 
-    // Dictionary for the OBJ files to be loaded
-    objStrings = {
-        'cube': cubeString,
-        'teddy': teddyString,
-        'triceratops': triceString,
-        'teapot': teapotString,
-        'wheel': wheelString,
-        'venus': venusString,
-        'horse': horseString,
-        'sphere_smooth': sphereSmoothString,
+    // Dictionary of lazy loaders for the OBJ files. Each file is only
+    // fetched and parsed when the model is first selected.
+    // https://vitejs.dev/guide/assets.html#importing-asset-as-string
+    objLoaders: Record<string, () => Promise<{ default: string }>> = {
+        'cube': () => import('./../assets/models/cube_normals.obj?raw'),
+        'teddy': () => import('./../assets/models/teddy_normals_uv.obj?raw'),
+        'triceratops': () => import('./../assets/models/triceratops_normals_uv.obj?raw'),
+        'teapot': () => import('./../assets/models/utah_teapot_uv.obj?raw'),
+        'wheel': () => import('./../assets/models/wheel.obj?raw'),
+        'venus': () => import('./../assets/models/venus_normals_uv.obj?raw'),
+        'horse': () => import('./../assets/models/horse_normals_uv.obj?raw'),
+        'sphere_smooth': () => import('../assets/models/sphere_smooth.obj?raw'),
+        'pillager': () => import('../assets/models/pillager.obj?raw'),
+        'tower': () => import('../assets/models/tower.obj?raw'),
     };
 
     // Duration of the animation in milliseconds
     duration: number = 1000;
 
-    currentObject: Object3D;
+    currentObject!: Object3D;
 
     constructor(gl: WebGL2RenderingContext) {
         super(gl, vsGLSL, fsGLSL);
@@ -79,27 +75,82 @@ class ObjLoadScene extends Scene {
             [0, 0, 0]);     // Target
         // Make the camera respond to keyboard events
         this.camera.setupControls();
+        this.setupMouseControls(gl.canvas as HTMLCanvasElement);
 
-        for (const [name, objString] of Object.entries(this.objStrings)) {
-            const loader = new ObjLoader();
-            const objArrays: ObjArrays = loader.loadObj(objString);
-            const object = this.addObject(name, objArrays, [0.8, 0.0, 0.8, 1.0]);
+    }
 
-            // Get a texture ready to be drawn on the objects
-            try {
-                object.texture = twgl.createTexture(gl, {
-                    min: gl.NEAREST,
-                    mag: gl.NEAREST,
-                    // Invert the Y axis of the texture
-                    flipY: true,
-                    src: './../assets/textures/f-texture.png'
-                });
-            } catch (error) {
-                console.log(error)
+    // Closest and farthest the camera can be from the model, for inspection.
+    // (The Camera3D.zoom method stops at 10, which is too far to see textures.)
+    static readonly MIN_DISTANCE = 1.5;
+    static readonly MAX_DISTANCE = 60;
+
+    // Mouse wheel to zoom, left drag to orbit, right drag (or shift + drag) to pan
+    setupMouseControls(canvas: HTMLCanvasElement): void {
+        const camera = this.camera;
+        let dragging = false;
+        let panning = false;
+        let lastX = 0;
+        let lastY = 0;
+
+        canvas.addEventListener('wheel', (e: WheelEvent) => {
+            e.preventDefault();
+            // Zoom in proportion to the current distance, so it feels even
+            const factor = Math.exp(e.deltaY * 0.001);
+            camera.distance = Math.max(ObjLoadScene.MIN_DISTANCE,
+                Math.min(ObjLoadScene.MAX_DISTANCE, camera.distance * factor));
+        }, { passive: false });
+
+        canvas.addEventListener('contextmenu', (e) => e.preventDefault());
+
+        canvas.addEventListener('mousedown', (e: MouseEvent) => {
+            dragging = true;
+            panning = e.button === 2 || e.shiftKey;
+            lastX = e.clientX;
+            lastY = e.clientY;
+        });
+        window.addEventListener('mouseup', () => { dragging = false; });
+        window.addEventListener('mousemove', (e: MouseEvent) => {
+            if (!dragging) return;
+            const dx = e.clientX - lastX;
+            const dy = e.clientY - lastY;
+            lastX = e.clientX;
+            lastY = e.clientY;
+            if (panning) {
+                // Pan more slowly when close to the model
+                const scale = 0.04 * camera.distance / 15;
+                camera.pan(dx * scale, dy * scale);
+            } else {
+                camera.rotate(-dx * 0.25, dy * 0.25);
             }
-        }
-        this.currentObject = this.getObject(this.settings.currentModel);
+        });
+    }
 
+    // Load, parse and register a model the first time it is needed
+    async loadModel(name: string): Promise<void> {
+        if (!this.allObjects.has(name)) await this.createModel(name);
+        this.currentObject = this.getObject(name);
+    }
+
+    private async createModel(name: string): Promise<void> {
+        const { gl } = this;
+
+        const objString = (await this.objLoaders[name]()).default;
+        const loader = new ObjLoader();
+        const objArrays: ObjArrays = loader.loadObj(objString);
+        const object = this.addObject(name, objArrays, [0.8, 0.0, 0.8, 1.0]);
+
+        // Get a texture ready to be drawn on the object
+        try {
+            object.texture = twgl.createTexture(gl, {
+                min: gl.NEAREST,
+                mag: gl.NEAREST,
+                // Invert the Y axis of the texture
+                flipY: true,
+                src: './../assets/textures/texture.png'
+            });
+        } catch (error) {
+            console.log(error)
+        }
     }
 
     drawObject(object: Object3D, viewProjectionMatrix: Mat4): void {
@@ -164,6 +215,8 @@ class ObjLoadScene extends Scene {
         const fract = deltaTime / this.duration;
 
         // Transform and draw the current object
+        // Skip drawing while the model is still being loaded
+        if (!this.allObjects.has(this.settings.currentModel)) return;
         const object = this.getObject(this.settings.currentModel);
         object.transforms.rd.x = (object.transforms.rd.x + this.settings.rotationSpeed.x * fract) % 360;
         object.transforms.rd.y = (object.transforms.rd.y + this.settings.rotationSpeed.y * fract) % 360;
@@ -180,10 +233,21 @@ class ObjLoadScene extends Scene {
         const gui = new GUI();
 
         // Selector for the model to be displayed
-        gui.add(this.settings, 'currentModel', Object.keys(this.objStrings))
-            .onChange( (value: string) => {
-                this.currentObject = this.getObject(value);
+        gui.add(this.settings, 'currentModel', Object.keys(this.objLoaders))
+            .onChange( async (value: string) => {
+                await this.loadModel(value);
             });
+
+        const camFolder = gui.addFolder('Camera:')
+        camFolder.add(this.camera, 'distance', ObjLoadScene.MIN_DISTANCE, ObjLoadScene.MAX_DISTANCE)
+            .name('zoom (distance)')
+            .listen()
+        camFolder.add({ reset: () => {
+            this.camera.distance = 15;
+            this.camera.azimuth = 0;
+            this.camera.elevation = 0;
+            this.camera.panOffset = [0, 0, 0];
+        } }, 'reset').name('reset view')
 
         // Create the UI elements for each value
         //const traFolder = gui.addFolder('Translation:')
@@ -232,7 +296,7 @@ class ObjLoadScene extends Scene {
 /*
  * Main function to initialize the WebGL context, create the scene, and set up the UI.
  */
-function main(): void {
+async function main(): Promise<void> {
     const canvas = document.querySelector('canvas');
     if (!canvas) {
         throw new Error('No canvas element found in the document');
@@ -244,6 +308,7 @@ function main(): void {
     }
 
     const scene = new ObjLoadScene(gl);
+    await scene.loadModel(scene.settings.currentModel);
     scene.setupUI();
     scene.draw(0);
 }

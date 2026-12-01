@@ -29,6 +29,8 @@ import carString from './../assets/models/car-2024-301.obj?raw';
 import carMtlString from './../assets/models/car-2024-301.mtl?raw';
 import stopLightString from './../assets/models/stoplight_1.obj?raw';
 import stopLightMtlString from './../assets/models/stoplight_1.mtl?raw';
+import cityString from './../assets/models/CYBERPUNK_LOWRES.obj?raw';
+import cityMtlString from './../assets/models/CYBERPUNK_LOWRES.mtl?raw';
 
 class ObjLoadScene extends Scene {
     // Variable for the scene settings
@@ -50,6 +52,7 @@ class ObjLoadScene extends Scene {
     objStrings = {
         'car': [carString, carMtlString],
         'stoplight_1': [stopLightString, stopLightMtlString],
+        'CYBERPUNK_LOWRES': [cityString, cityMtlString],
     };
 
     // Duration of the animation in milliseconds

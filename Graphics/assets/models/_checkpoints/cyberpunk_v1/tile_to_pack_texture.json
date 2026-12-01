@@ -1,0 +1,936 @@
+{
+ "descripcion": "Cada tile del atlas del GLB coincide exactamente (pixel por pixel) con una textura vanilla; se sustituye por la textura del mismo nombre del pack 8x8. Los tiles que no son bloques vanilla conservan la textura del modelo.",
+ "tiles": [
+  {
+   "tile": 2151,
+   "tx": 39,
+   "ty": 33,
+   "vanilla_name": [
+    "cobbled_deepslate"
+   ],
+   "pack8x8_used": "cobbled_deepslate",
+   "texels_visible": 205453
+  },
+  {
+   "tile": 1595,
+   "tx": 59,
+   "ty": 24,
+   "vanilla_name": [
+    "polished_deepslate"
+   ],
+   "pack8x8_used": "polished_deepslate",
+   "texels_visible": 157980
+  },
+  {
+   "tile": 1113,
+   "tx": 25,
+   "ty": 17,
+   "vanilla_name": [
+    "yellow_wool"
+   ],
+   "pack8x8_used": "yellow_wool",
+   "texels_visible": 102732
+  },
+  {
+   "tile": 1105,
+   "tx": 17,
+   "ty": 17,
+   "vanilla_name": [
+    "yellow_concrete"
+   ],
+   "pack8x8_used": "yellow_concrete",
+   "texels_visible": 98442
+  },
+  {
+   "tile": 1792,
+   "tx": 0,
+   "ty": 28,
+   "vanilla_name": [
+    "gray_wool"
+   ],
+   "pack8x8_used": "gray_wool",
+   "texels_visible": 84550
+  },
+  {
+   "tile": 1112,
+   "tx": 24,
+   "ty": 17,
+   "vanilla_name": [
+    "yellow_terracotta"
+   ],
+   "pack8x8_used": "yellow_terracotta",
+   "texels_visible": 83789
+  },
+  {
+   "tile": 1089,
+   "tx": 1,
+   "ty": 17,
+   "vanilla_name": [
+    "white_stained_glass"
+   ],
+   "pack8x8_used": "white_stained_glass",
+   "texels_visible": 75104
+  },
+  {
+   "tile": 2418,
+   "tx": 50,
+   "ty": 37,
+   "vanilla_name": [
+    "andesite"
+   ],
+   "pack8x8_used": "andesite",
+   "texels_visible": 64398
+  },
+  {
+   "tile": 1527,
+   "tx": 55,
+   "ty": 23,
+   "vanilla_name": [
+    "raw_gold_block"
+   ],
+   "pack8x8_used": "raw_gold_block",
+   "texels_visible": 60586
+  },
+  {
+   "tile": 2003,
+   "tx": 19,
+   "ty": 31,
+   "vanilla_name": [
+    "dead_brain_coral_block"
+   ],
+   "pack8x8_used": "dead_brain_coral_block",
+   "texels_visible": 59816
+  },
+  {
+   "tile": 1589,
+   "tx": 53,
+   "ty": 24,
+   "vanilla_name": [
+    "polished_andesite"
+   ],
+   "pack8x8_used": "polished_andesite",
+   "texels_visible": 59380
+  },
+  {
+   "tile": 1592,
+   "tx": 56,
+   "ty": 24,
+   "vanilla_name": [
+    "polished_blackstone"
+   ],
+   "pack8x8_used": "polished_blackstone",
+   "texels_visible": 48912
+  },
+  {
+   "tile": 1268,
+   "tx": 52,
+   "ty": 19,
+   "vanilla_name": [
+    "tuff"
+   ],
+   "pack8x8_used": "tuff",
+   "texels_visible": 48240
+  },
+  {
+   "tile": 2272,
+   "tx": 32,
+   "ty": 35,
+   "vanilla_name": [
+    "blackstone"
+   ],
+   "pack8x8_used": "blackstone",
+   "texels_visible": 46160
+  },
+  {
+   "tile": 1917,
+   "tx": 61,
+   "ty": 29,
+   "vanilla_name": [
+    "gray_stained_glass"
+   ],
+   "pack8x8_used": "gray_stained_glass",
+   "texels_visible": 21814
+  },
+  {
+   "tile": 1918,
+   "tx": 62,
+   "ty": 29,
+   "vanilla_name": [
+    "gray_stained_glass_pane_top"
+   ],
+   "pack8x8_used": "gray_stained_glass_pane_top",
+   "texels_visible": 7150
+  },
+  {
+   "tile": 1106,
+   "tx": 18,
+   "ty": 17,
+   "vanilla_name": [
+    "yellow_concrete_powder"
+   ],
+   "pack8x8_used": "yellow_concrete_powder",
+   "texels_visible": 4504
+  },
+  {
+   "tile": 1726,
+   "tx": 62,
+   "ty": 26,
+   "vanilla_name": [
+    "netherite_block"
+   ],
+   "pack8x8_used": "netherite_block",
+   "texels_visible": 3846
+  },
+  {
+   "tile": 1292,
+   "tx": 12,
+   "ty": 20,
+   "vanilla_name": [
+    "stone"
+   ],
+   "pack8x8_used": "stone",
+   "texels_visible": 3721
+  },
+  {
+   "tile": 1833,
+   "tx": 41,
+   "ty": 28,
+   "vanilla_name": [
+    "iron_trapdoor"
+   ],
+   "pack8x8_used": "iron_trapdoor",
+   "texels_visible": 3206
+  },
+  {
+   "tile": 2230,
+   "tx": 54,
+   "ty": 34,
+   "vanilla_name": [
+    "cauldron_side"
+   ],
+   "pack8x8_used": "cauldron_side",
+   "texels_visible": 2110
+  },
+  {
+   "tile": 1379,
+   "tx": 35,
+   "ty": 21,
+   "vanilla_name": [
+    "smooth_stone"
+   ],
+   "pack8x8_used": "smooth_stone",
+   "texels_visible": 1449
+  },
+  {
+   "tile": 1709,
+   "tx": 45,
+   "ty": 26,
+   "vanilla_name": [
+    "mud"
+   ],
+   "pack8x8_used": "mud",
+   "texels_visible": 1412
+  },
+  {
+   "tile": 1378,
+   "tx": 34,
+   "ty": 21,
+   "vanilla_name": [
+    "smooth_basalt"
+   ],
+   "pack8x8_used": "smooth_basalt",
+   "texels_visible": 1152
+  },
+  {
+   "tile": 1611,
+   "tx": 11,
+   "ty": 25,
+   "vanilla_name": [
+    "observer_side"
+   ],
+   "pack8x8_used": "observer_side",
+   "texels_visible": 1026
+  },
+  {
+   "tile": 1539,
+   "tx": 3,
+   "ty": 24,
+   "vanilla_name": [
+    "pearlescent_froglight_side"
+   ],
+   "pack8x8_used": "pearlescent_froglight_side",
+   "texels_visible": 832
+  },
+  {
+   "tile": 1540,
+   "tx": 4,
+   "ty": 24,
+   "vanilla_name": [
+    "pearlescent_froglight_top"
+   ],
+   "pack8x8_used": "pearlescent_froglight_top",
+   "texels_visible": 832
+  },
+  {
+   "tile": 3045,
+   "tx": 37,
+   "ty": 47,
+   "vanilla_name": [
+    "gray_shulker_box"
+   ],
+   "pack8x8_used": "gray_shulker_box",
+   "texels_visible": 780
+  },
+  {
+   "tile": 1827,
+   "tx": 35,
+   "ty": 28,
+   "vanilla_name": [
+    "iron_bars"
+   ],
+   "pack8x8_used": "iron_bars",
+   "texels_visible": 725
+  },
+  {
+   "tile": 1612,
+   "tx": 12,
+   "ty": 25,
+   "vanilla_name": [
+    "observer_top"
+   ],
+   "pack8x8_used": "observer_top",
+   "texels_visible": 657
+  },
+  {
+   "tile": 1597,
+   "tx": 61,
+   "ty": 24,
+   "vanilla_name": [
+    "polished_granite"
+   ],
+   "pack8x8_used": "polished_granite",
+   "texels_visible": 595
+  },
+  {
+   "tile": 1380,
+   "tx": 36,
+   "ty": 21,
+   "vanilla_name": [
+    "smooth_stone_slab_side"
+   ],
+   "pack8x8_used": "smooth_stone_slab_side",
+   "texels_visible": 592
+  },
+  {
+   "tile": 1519,
+   "tx": 47,
+   "ty": 23,
+   "vanilla_name": [
+    "quartz_block_bottom"
+   ],
+   "pack8x8_used": "quartz_block_bottom",
+   "texels_visible": 544
+  },
+  {
+   "tile": 1982,
+   "tx": 62,
+   "ty": 30,
+   "vanilla_name": [
+    "exposed_copper_bulb_powered"
+   ],
+   "pack8x8_used": "exposed_copper_bulb_powered",
+   "texels_visible": 452
+  },
+  {
+   "tile": 1821,
+   "tx": 29,
+   "ty": 28,
+   "vanilla_name": [
+    "hopper_outside"
+   ],
+   "pack8x8_used": "hopper_outside",
+   "texels_visible": 352
+  },
+  {
+   "tile": 1861,
+   "tx": 5,
+   "ty": 29,
+   "vanilla_name": [
+    "exposed_cut_copper"
+   ],
+   "pack8x8_used": "exposed_cut_copper",
+   "texels_visible": 316
+  },
+  {
+   "tile": 2419,
+   "tx": 51,
+   "ty": 37,
+   "vanilla_name": [
+    "anvil"
+   ],
+   "pack8x8_used": "anvil",
+   "texels_visible": 218
+  },
+  {
+   "tile": 1191,
+   "tx": 39,
+   "ty": 18,
+   "vanilla_name": [
+    "weathered_cut_copper"
+   ],
+   "pack8x8_used": "weathered_cut_copper",
+   "texels_visible": 206
+  },
+  {
+   "tile": 2231,
+   "tx": 55,
+   "ty": 34,
+   "vanilla_name": [
+    "cauldron_top"
+   ],
+   "pack8x8_used": "cauldron_top",
+   "texels_visible": 190
+  },
+  {
+   "tile": 2096,
+   "tx": 48,
+   "ty": 32,
+   "vanilla_name": [
+    "cut_copper"
+   ],
+   "pack8x8_used": "cut_copper",
+   "texels_visible": 148
+  },
+  {
+   "tile": 2229,
+   "tx": 53,
+   "ty": 34,
+   "vanilla_name": [
+    "cauldron_inner",
+    "hopper_inside"
+   ],
+   "pack8x8_used": "cauldron_inner",
+   "texels_visible": 110
+  },
+  {
+   "tile": 1834,
+   "tx": 42,
+   "ty": 28,
+   "vanilla_name": [
+    "item_frame"
+   ],
+   "pack8x8_used": "item_frame",
+   "texels_visible": 72
+  },
+  {
+   "tile": 1888,
+   "tx": 32,
+   "ty": 29,
+   "vanilla_name": [
+    "furnace_top"
+   ],
+   "pack8x8_used": "furnace_top",
+   "texels_visible": 8
+  },
+  {
+   "tile": 1891,
+   "tx": 35,
+   "ty": 29,
+   "vanilla_name": [
+    "glass_pane_top"
+   ],
+   "pack8x8_used": "glass_pane_top",
+   "texels_visible": 6
+  },
+  {
+   "tile": 1608,
+   "tx": 8,
+   "ty": 25,
+   "vanilla_name": [
+    "observer_back"
+   ],
+   "pack8x8_used": "observer_back",
+   "texels_visible": 5
+  },
+  {
+   "tile": 1610,
+   "tx": 10,
+   "ty": 25,
+   "vanilla_name": [
+    "observer_front"
+   ],
+   "pack8x8_used": "observer_front",
+   "texels_visible": 4
+  },
+  {
+   "tile": 2273,
+   "tx": 33,
+   "ty": 35,
+   "vanilla_name": [
+    "blackstone_top"
+   ],
+   "pack8x8_used": "blackstone_top",
+   "texels_visible": 3
+  },
+  {
+   "tile": 1107,
+   "tx": 19,
+   "ty": 17,
+   "vanilla_name": [
+    "yellow_glazed_terracotta"
+   ],
+   "pack8x8_used": "yellow_glazed_terracotta",
+   "texels_visible": 0
+  },
+  {
+   "tile": 1169,
+   "tx": 17,
+   "ty": 18,
+   "vanilla_name": [
+    "warped_planks"
+   ],
+   "pack8x8_used": "warped_planks",
+   "texels_visible": 0
+  },
+  {
+   "tile": 1170,
+   "tx": 18,
+   "ty": 18,
+   "vanilla_name": [
+    "warped_roots"
+   ],
+   "pack8x8_used": "warped_roots",
+   "texels_visible": 0
+  },
+  {
+   "tile": 1176,
+   "tx": 24,
+   "ty": 18,
+   "vanilla_name": [
+    "water_overlay"
+   ],
+   "pack8x8_used": "water_overlay",
+   "texels_visible": 0
+  },
+  {
+   "tile": 1177,
+   "tx": 25,
+   "ty": 18,
+   "vanilla_name": [
+    "water_still#0"
+   ],
+   "pack8x8_used": "water_still#0",
+   "texels_visible": 0
+  },
+  {
+   "tile": 1178,
+   "tx": 26,
+   "ty": 18,
+   "vanilla_name": [
+    "weathered_chiseled_copper"
+   ],
+   "pack8x8_used": "weathered_chiseled_copper",
+   "texels_visible": 0
+  },
+  {
+   "tile": 1192,
+   "tx": 40,
+   "ty": 18,
+   "vanilla_name": [
+    "weathered_lightning_rod"
+   ],
+   "pack8x8_used": "weathered_lightning_rod",
+   "texels_visible": 0
+  },
+  {
+   "tile": 1269,
+   "tx": 53,
+   "ty": 19,
+   "vanilla_name": [
+    "tuff_bricks"
+   ],
+   "pack8x8_used": "tuff_bricks",
+   "texels_visible": 0
+  },
+  {
+   "tile": 1293,
+   "tx": 13,
+   "ty": 20,
+   "vanilla_name": [
+    "stone_bricks"
+   ],
+   "pack8x8_used": "stone_bricks",
+   "texels_visible": 0
+  },
+  {
+   "tile": 1332,
+   "tx": 52,
+   "ty": 20,
+   "vanilla_name": [
+    "sulfur_bricks"
+   ],
+   "pack8x8_used": "sulfur_bricks",
+   "texels_visible": 0
+  },
+  {
+   "tile": 1356,
+   "tx": 12,
+   "ty": 21,
+   "vanilla_name": [
+    "sea_pickle"
+   ],
+   "pack8x8_used": "sea_pickle",
+   "texels_visible": 0
+  },
+  {
+   "tile": 1357,
+   "tx": 13,
+   "ty": 21,
+   "vanilla_name": [
+    "seagrass#0"
+   ],
+   "pack8x8_used": "seagrass#0",
+   "texels_visible": 0
+  },
+  {
+   "tile": 1381,
+   "tx": 37,
+   "ty": 21,
+   "vanilla_name": [
+    "sniffer_egg_not_cracked_bottom"
+   ],
+   "pack8x8_used": "sniffer_egg_not_cracked_bottom",
+   "texels_visible": 0
+  },
+  {
+   "tile": 1443,
+   "tx": 35,
+   "ty": 22,
+   "vanilla_name": [
+    "repeating_command_block_back#0"
+   ],
+   "pack8x8_used": "repeating_command_block_back#0",
+   "texels_visible": 0
+  },
+  {
+   "tile": 1528,
+   "tx": 56,
+   "ty": 23,
+   "vanilla_name": [
+    "raw_iron_block"
+   ],
+   "pack8x8_used": "raw_iron_block",
+   "texels_visible": 0
+  },
+  {
+   "tile": 1590,
+   "tx": 54,
+   "ty": 24,
+   "vanilla_name": [
+    "polished_basalt_side"
+   ],
+   "pack8x8_used": "polished_basalt_side",
+   "texels_visible": 0
+  },
+  {
+   "tile": 1591,
+   "tx": 55,
+   "ty": 24,
+   "vanilla_name": [
+    "polished_basalt_top"
+   ],
+   "pack8x8_used": "polished_basalt_top",
+   "texels_visible": 0
+  },
+  {
+   "tile": 1593,
+   "tx": 57,
+   "ty": 24,
+   "vanilla_name": [
+    "polished_blackstone_bricks"
+   ],
+   "pack8x8_used": "polished_blackstone_bricks",
+   "texels_visible": 0
+  },
+  {
+   "tile": 1594,
+   "tx": 58,
+   "ty": 24,
+   "vanilla_name": [
+    "polished_cinnabar"
+   ],
+   "pack8x8_used": "polished_cinnabar",
+   "texels_visible": 0
+  },
+  {
+   "tile": 1596,
+   "tx": 60,
+   "ty": 24,
+   "vanilla_name": [
+    "polished_diorite"
+   ],
+   "pack8x8_used": "polished_diorite",
+   "texels_visible": 0
+  },
+  {
+   "tile": 1653,
+   "tx": 53,
+   "ty": 25,
+   "vanilla_name": [
+    "packed_mud"
+   ],
+   "pack8x8_used": "packed_mud",
+   "texels_visible": 0
+  },
+  {
+   "tile": 1654,
+   "tx": 54,
+   "ty": 25,
+   "vanilla_name": [
+    "pale_hanging_moss"
+   ],
+   "pack8x8_used": "pale_hanging_moss",
+   "texels_visible": 0
+  },
+  {
+   "tile": 1659,
+   "tx": 59,
+   "ty": 25,
+   "vanilla_name": [
+    "pale_oak_door_bottom"
+   ],
+   "pack8x8_used": "pale_oak_door_bottom",
+   "texels_visible": 0
+  },
+  {
+   "tile": 1660,
+   "tx": 60,
+   "ty": 25,
+   "vanilla_name": [
+    "pale_oak_door_top"
+   ],
+   "pack8x8_used": "pale_oak_door_top",
+   "texels_visible": 0
+  },
+  {
+   "tile": 1661,
+   "tx": 61,
+   "ty": 25,
+   "vanilla_name": [
+    "pale_oak_leaves"
+   ],
+   "pack8x8_used": "pale_oak_leaves",
+   "texels_visible": 0
+  },
+  {
+   "tile": 1727,
+   "tx": 63,
+   "ty": 26,
+   "vanilla_name": [
+    "netherrack"
+   ],
+   "pack8x8_used": "netherrack",
+   "texels_visible": 0
+  },
+  {
+   "tile": 1790,
+   "tx": 62,
+   "ty": 27,
+   "vanilla_name": [
+    "lime_shulker_box"
+   ],
+   "pack8x8_used": "lime_shulker_box",
+   "texels_visible": 0
+  },
+  {
+   "tile": 1791,
+   "tx": 63,
+   "ty": 27,
+   "vanilla_name": [
+    "lime_stained_glass"
+   ],
+   "pack8x8_used": "lime_stained_glass",
+   "texels_visible": 0
+  },
+  {
+   "tile": 1793,
+   "tx": 1,
+   "ty": 28,
+   "vanilla_name": [
+    "green_bed_foot_east"
+   ],
+   "pack8x8_used": "green_bed_foot_east",
+   "texels_visible": 0
+  },
+  {
+   "tile": 1853,
+   "tx": 61,
+   "ty": 28,
+   "vanilla_name": [
+    "lantern#0"
+   ],
+   "pack8x8_used": "lantern#0",
+   "texels_visible": 0
+  },
+  {
+   "tile": 1856,
+   "tx": 0,
+   "ty": 29,
+   "vanilla_name": [
+    "exposed_copper_door_bottom"
+   ],
+   "pack8x8_used": "exposed_copper_door_bottom",
+   "texels_visible": 0
+  },
+  {
+   "tile": 1857,
+   "tx": 1,
+   "ty": 29,
+   "vanilla_name": [
+    "exposed_copper_door_top"
+   ],
+   "pack8x8_used": "exposed_copper_door_top",
+   "texels_visible": 0
+  },
+  {
+   "tile": 1885,
+   "tx": 29,
+   "ty": 29,
+   "vanilla_name": [
+    "furnace_front"
+   ],
+   "pack8x8_used": "furnace_front",
+   "texels_visible": 0
+  },
+  {
+   "tile": 1897,
+   "tx": 41,
+   "ty": 29,
+   "vanilla_name": [
+    "golden_dandelion"
+   ],
+   "pack8x8_used": "golden_dandelion",
+   "texels_visible": 0
+  },
+  {
+   "tile": 1898,
+   "tx": 42,
+   "ty": 29,
+   "vanilla_name": [
+    "granite"
+   ],
+   "pack8x8_used": "granite",
+   "texels_visible": 0
+  },
+  {
+   "tile": 1926,
+   "tx": 6,
+   "ty": 30,
+   "vanilla_name": [
+    "diamond_block"
+   ],
+   "pack8x8_used": "diamond_block",
+   "texels_visible": 0
+  },
+  {
+   "tile": 1981,
+   "tx": 61,
+   "ty": 30,
+   "vanilla_name": [
+    "exposed_copper_bulb_lit_powered"
+   ],
+   "pack8x8_used": "exposed_copper_bulb_lit_powered",
+   "texels_visible": 0
+  },
+  {
+   "tile": 2004,
+   "tx": 20,
+   "ty": 31,
+   "vanilla_name": [
+    "dead_brain_coral_fan"
+   ],
+   "pack8x8_used": "dead_brain_coral_fan",
+   "texels_visible": 0
+  },
+  {
+   "tile": 2067,
+   "tx": 19,
+   "ty": 32,
+   "vanilla_name": [
+    "crafter_south"
+   ],
+   "pack8x8_used": "crafter_south",
+   "texels_visible": 0
+  },
+  {
+   "tile": 2068,
+   "tx": 20,
+   "ty": 32,
+   "vanilla_name": [
+    "crafter_south_triggered"
+   ],
+   "pack8x8_used": "crafter_south_triggered",
+   "texels_visible": 0
+  },
+  {
+   "tile": 2097,
+   "tx": 49,
+   "ty": 32,
+   "vanilla_name": [
+    "cut_red_sandstone"
+   ],
+   "pack8x8_used": "cut_red_sandstone",
+   "texels_visible": 0
+  },
+  {
+   "tile": 2152,
+   "tx": 40,
+   "ty": 33,
+   "vanilla_name": [
+    "cobblestone"
+   ],
+   "pack8x8_used": "cobblestone",
+   "texels_visible": 0
+  },
+  {
+   "tile": 2160,
+   "tx": 48,
+   "ty": 33,
+   "vanilla_name": [
+    "command_block_side#0"
+   ],
+   "pack8x8_used": "command_block_side#0",
+   "texels_visible": 0
+  },
+  {
+   "tile": 2215,
+   "tx": 39,
+   "ty": 34,
+   "vanilla_name": [
+    "campfire_log"
+   ],
+   "pack8x8_used": "campfire_log",
+   "texels_visible": 0
+  },
+  {
+   "tile": 2216,
+   "tx": 40,
+   "ty": 34,
+   "vanilla_name": [
+    "campfire_log_lit#0"
+   ],
+   "pack8x8_used": "campfire_log_lit#0",
+   "texels_visible": 0
+  },
+  {
+   "tile": 2293,
+   "tx": 53,
+   "ty": 35,
+   "vanilla_name": [
+    "blue_stained_glass"
+   ],
+   "pack8x8_used": "blue_stained_glass",
+   "texels_visible": 0
+  }
+ ]
+}
